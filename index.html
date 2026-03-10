@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translators Directory - Find Professional Translators Worldwide</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.success {
+            border-left: 4px solid #10b981;
+        }
+        
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+        
+        .toast.info {
+            border-left: 4px solid #3b82f6;
+        }
+        
+        /* Card hover effects */
+        .translator-card {
+            transition: all 0.3s ease;
+        }
+        
+        .translator-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Verified badge */
+        .verified-badge {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+        
+        /* Featured badge */
+        .featured-badge {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        
+        /* Filter sidebar */
+        .filter-section {
+            transition: all 0.3s ease;
+        }
+        
+        /* Responsive tables */
+        @media (max-width: 768px) {
+            .responsive-table {
+                overflow-x: auto;
+                display: block;
+            }
+        }
+        
+        /* Dashboard tabs */
+        .tab-button.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        /* Price toggle */
+        .price-toggle {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .price-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #3b82f6;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Progress steps */
+        .progress-step {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .progress-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100%;
+            height: 2px;
+            background: #e5e7eb;
+            transform: translateY(-50%);
+        }
+        
+        .progress-step:last-child::after {
+            display: none;
+        }
+        
+        .progress-step.active .step-number {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .progress-step.completed .step-number {
+            background: #10b981;
+            color: white;
+        }
+        
+        /* Rating stars */
+        .rating-star {
+            color: #d1d5db;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        
+        .rating-star.active,
+        .rating-star:hover {
+            color: #fbbf24;
+        }
+        
+        /* Image upload preview */
+        .image-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #3b82f6;
+        }
+        
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- Toast Notification Container -->
+<div id="toastContainer" class="fixed bottom-4 right-4 z-50"></div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+    <div class="spinner"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="bg-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center">
+                <a href="#" class="flex items-center space-x-2">
+                    <i class="fas fa-language text-2xl text-blue-600"></i>
+                    <span class="font-bold text-xl text-gray-900">TransDir</span>
+                </a>
+                <div class="hidden md:flex ml-10 space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">Home</a>
+                    <a href="#directory" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">Directory</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">Pricing</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">About</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="showLoginModal()" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">Login</button>
+                <button onclick="showRegisterModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">Sign Up</button>
+                <button id="dashboardBtn" onclick="showDashboard()" class="hidden bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition">
+                    <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-blue-600 to-indigo-700 text-white py-20">
+    <div class="absolute inset-0 bg-black opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fadeIn">
+            Find the Perfect Translator
+            <span class="block text-blue-200">for Your Project</span>
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto">
+            Connect with professional translators worldwide. Search by language, specialization, or expertise level.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button onclick="document.getElementById('directory').scrollIntoView({behavior: 'smooth'})" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                Browse Translators
+            </button>
+            <button onclick="showRegisterModal()" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition">
+                Join as Translator
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Search Bar -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+    <div class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+        <div class="grid md:grid-cols-4 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-globe mr-1"></i>Language
+                </label>
+                <select id="searchLanguage" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">Any language</option>
+                    <option value="English">English</option>
+                    <option value="Spanish">Spanish</option>
+                    <option value="French">French</option>
+                    <option value="German">German</option>
+                    <option value="Italian">Italian</option>
+                    <option value="Japanese">Japanese</option>
+                    <option value="Chinese">Chinese</option>
+                    <option value="Arabic">Arabic</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-map-marker-alt mr-1"></i>Country
+                </label>
+                <select id="searchCountry" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">Any country</option>
+                    <option value="USA">USA</option>
+                    <option value="UK">UK</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Germany">Germany</option>
+                    <option value="France">France</option>
+                    <option value="Spain">Spain</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-briefcase mr-1"></i>Specialization
+                </label>
+                <select id="searchSpecialization" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">Any specialization</option>
+                    <option value="Legal">Legal</option>
+                    <option value="Medical">Medical</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Literary">Literary</option>
+                    <option value="Financial">Financial</option>
+                </select>
+            </div>
+            <div class="flex items-end">
+                <button onclick="searchTranslators()" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                    <i class="fas fa-search mr-2"></i>Search
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Categories Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-center mb-12">Browse by Category</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+            <div onclick="filterByCategory('Legal')" class="text-center p-4 rounded-lg hover:bg-blue-50 cursor-pointer transition group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition">
+                    <i class="fas fa-gavel text-2xl text-blue-600 group-hover:text-white"></i>
+                </div>
+                <span class="text-sm font-medium">Legal</span>
+            </div>
+            <div onclick="filterByCategory('Medical')" class="text-center p-4 rounded-lg hover:bg-blue-50 cursor-pointer transition group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition">
+                    <i class="fas fa-hospital text-2xl text-blue-600 group-hover:text-white"></i>
+                </div>
+                <span class="text-sm font-medium">Medical</span>
+            </div>
+            <div onclick="filterByCategory('Technical')" class="text-center p-4 rounded-lg hover:bg-blue-50 cursor-pointer transition group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition">
+                    <i class="fas fa-microchip text-2xl text-blue-600 group-hover:text-white"></i>
+                </div>
+                <span class="text-sm font-medium">Technical</span>
+            </div>
+            <div onclick="filterByCategory('Literary')" class="text-center p-4 rounded-lg hover:bg-blue-50 cursor-pointer transition group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition">
+                    <i class="fas fa-book text-2xl text-blue-600 group-hover:text-white"></i>
+                </div>
+                <span class="text-sm font-medium">Literary</span>
+            </div>
+            <div onclick="filterByCategory('Financial')" class="text-center p-4 rounded-lg hover:bg-blue-50 cursor-pointer transition group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition">
+                    <i class="fas fa-chart-line text-2xl text-blue-600 group-hover:text-white"></i>
+                </div>
+                <span class="text-sm font-medium">Financial</span>
+            </div>
+            <div onclick="filterByCategory('Marketing')" class="text-center p-4 rounded-lg hover:bg-blue-50 cursor-pointer transition group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition">
+                    <i class="fas fa-bullhorn text-2xl text-blue-600 group-hover:text-white"></i>
+                </div>
+                <span class="text-sm font-medium">Marketing</span>
+            </div>
+            <div onclick="filterByCategory('Academic')" class="text-center p-4 rounded-lg hover:bg-blue-50 cursor-pointer transition group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition">
+                    <i class="fas fa-graduation-cap text-2xl text-blue-600 group-hover:text-white"></i>
+                </div>
+                <span class="text-sm font-medium">Academic</span>
+            </div>
+            <div onclick="filterByCategory('General')" class="text-center p-4 rounded-lg hover:bg-blue-50 cursor-pointer transition group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition">
+                    <i class="fas fa-globe text-2xl text-blue-600 group-hover:text-white"></i>
+                </div>
+                <span class="text-sm font-medium">General</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Translators -->
+<section class="py-16 bg-gray-50" id="directory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center mb-12">
+            <h2 class="text-3xl font-bold">Featured Translators</h2>
+            <button onclick="showAllTranslators()" class="text-blue-600 hover:text-blue-800 font-medium">
+                View All <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+        
+        <!-- Filters Row -->
+        <div class="bg-white p-4 rounded-lg shadow mb-8">
+            <div class="flex flex-wrap gap-4 items-center">
+                <span class="text-sm font-medium text-gray-700">Quick Filters:</span>
+                <button onclick="filterByExperience('5')" class="px-3 py-1 border rounded-full text-sm hover:bg-blue-50 hover:border-blue-300 transition">5+ years</button>
+                <button onclick="filterByAvailability('available')" class="px-3 py-1 border rounded-full text-sm hover:bg-blue-50 hover:border-blue-300 transition">Available now</button>
+                <button onclick="filterByVerified()" class="px-3 py-1 border rounded-full text-sm hover:bg-blue-50 hover:border-blue-300 transition">Verified only</button>
+                <button onclick="filterByRate('50')" class="px-3 py-1 border rounded-full text-sm hover:bg-blue-50 hover:border-blue-300 transition">Under $50/hr</button>
+                <div class="ml-auto">
+                    <select onchange="sortTranslators(this.value)" class="p-2 border rounded-lg text-sm">
+                        <option value="featured">Sort by: Featured</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="experience">Most Experienced</option>
+                        <option value="price_low">Price: Low to High</option>
+                        <option value="price_high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Translators Grid -->
+        <div id="translatorsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Will be populated by JavaScript -->
+        </div>
+        
+        <!-- Load More Button -->
+        <div class="text-center mt-8">
+            <button onclick="loadMoreTranslators()" class="bg-white border-2 border-blue-600 text-blue-600 px-6 py-2 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition">
+                Load More Translators
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="py-16 bg-white" id="pricing">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-center mb-4">Simple, Transparent Pricing</h2>
+        <p class="text-gray-600 text-center mb-8 max-w-2xl mx-auto">Choose the perfect plan for your translation needs</p>
+        
+        <!-- Billing Toggle -->
+        <div class="flex justify-center items-center space-x-4 mb-12">
+            <span class="text-gray-700 font-medium">Monthly</span>
+            <label class="price-toggle">
+                <input type="checkbox" id="billingToggle" onchange="toggleBilling()">
+                <span class="toggle-slider"></span>
+            </label>
+            <span class="text-gray-700 font-medium">Yearly <span class="text-green-600 text-sm">Save 20%</span></span>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Free Plan -->
+            <div class="border rounded-2xl p-8 hover:shadow-xl transition">
+                <h3 class="text-xl font-bold mb-2">Free</h3>
+                <p class="text-gray-600 mb-4">Basic profile listing</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold">$0</span>
+                    <span class="text-gray-600" id="freePeriod">/month</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Basic profile</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>1 portfolio item</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Standard search ranking</li>
+                    <li class="flex items-center text-gray-400"><i class="fas fa-times mr-3"></i>Verified badge</li>
+                    <li class="flex items-center text-gray-400"><i class="fas fa-times mr-3"></i>Contact form</li>
+                </ul>
+                <button onclick="selectPlan('free')" class="w-full border-2 border-blue-600 text-blue-600 py-2 rounded-lg font-semibold hover:bg-blue-50 transition">
+                    Get Started
+                </button>
+            </div>
+            
+            <!-- Pro Plan -->
+            <div class="border-2 border-blue-600 rounded-2xl p-8 hover:shadow-xl transition relative">
+                <div class="absolute top-0 right-0 bg-blue-600 text-white px-4 py-1 rounded-bl-lg rounded-tr-lg text-sm font-semibold">
+                    Popular
+                </div>
+                <h3 class="text-xl font-bold mb-2">Pro</h3>
+                <p class="text-gray-600 mb-4">Enhanced visibility</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold" id="proPrice">$19</span>
+                    <span class="text-gray-600" id="proPeriod">/month</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Enhanced profile</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>5 portfolio items</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Priority search ranking</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Verified badge</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Contact form</li>
+                </ul>
+                <button onclick="selectPlan('pro')" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    Choose Pro
+                </button>
+            </div>
+            
+            <!-- Featured Plan -->
+            <div class="border rounded-2xl p-8 hover:shadow-xl transition">
+                <h3 class="text-xl font-bold mb-2">Featured</h3>
+                <p class="text-gray-600 mb-4">Maximum exposure</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold" id="featuredPrice">$49</span>
+                    <span class="text-gray-600" id="featuredPeriod">/month</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Premium profile</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Unlimited portfolio</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Featured listing</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Verified badge</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Priority support</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Analytics</li>
+                </ul>
+                <button onclick="selectPlan('featured')" class="w-full border-2 border-blue-600 text-blue-600 py-2 rounded-lg font-semibold hover:bg-blue-50 transition">
+                    Choose Featured
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-center mb-12">What Our Users Say</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center mb-4">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-semibold">Sarah Johnson</h4>
+                        <p class="text-sm text-gray-600">Marketing Manager</p>
+                    </div>
+                </div>
+                <div class="flex mb-3">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <p class="text-gray-700">"Found an excellent translator for our international marketing campaign. The platform made it easy to compare and choose the right professional."</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center mb-4">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-semibold">Michael Chen</h4>
+                        <p class="text-sm text-gray-600">Legal Consultant</p>
+                    </div>
+                </div>
+                <div class="flex mb-3">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <p class="text-gray-700">"The verified badge and translator profiles gave me confidence in hiring. Excellent platform for finding professional translators."</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center mb-4">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-semibold">Emma Rodriguez</h4>
+                        <p class="text-sm text-gray-600">Publisher</p>
+                    </div>
+                </div>
+                <div class="flex mb-3">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <p class="text-gray-700">"As a publisher, I need literary translators who understand nuance. This directory helped me find exactly what I was looking for."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+            <div class="border rounded-lg">
+                <button class="w-full text-left p-4 font-semibold flex justify-between items-center" onclick="toggleFAQ(1)">
+                    How do I become a translator on the platform?
+                    <i class="fas fa-chevron-down" id="faqIcon1"></i>
+                </button>
+                <div id="faqContent1" class="hidden p-4 pt-0 text-gray-600">
+                    Simply sign up for a free account and complete your translator profile. Include your languages, specializations, experience, and portfolio. Your profile will be reviewed by our team and approved within 24-48 hours.
+                </div>
+            </div>
+            
+            <div class="border rounded-lg">
+                <button class="w-full text-left p-4 font-semibold flex justify-between items-center" onclick="toggleFAQ(2)">
+                    What payment methods do you accept?
+                    <i class="fas fa-chevron-down" id="faqIcon2"></i>
+                </button>
+                <div id="faqContent2" class="hidden p-4 pt-0 text-gray-600">
+                    We accept all major credit cards, PayPal, and bank transfers for premium subscriptions. Payments are processed securely through Stripe.
+                </div>
+            </div>
+            
+            <div class="border rounded-lg">
+                <button class="w-full text-left p-4 font-semibold flex justify-between items-center" onclick="toggleFAQ(3)">
+                    Can I cancel my subscription anytime?
+                    <i class="fas fa-chevron-down" id="faqIcon3"></i>
+                </button>
+                <div id="faqContent3" class="hidden p-4 pt-0 text-gray-600">
+                    Yes, you can cancel your subscription at any time from your dashboard. Your benefits will continue until the end of your billing period.
+                </div>
+            </div>
+            
+            <div class="border rounded-lg">
+                <button class="w-full text-left p-4 font-semibold flex justify-between items-center" onclick="toggleFAQ(4)">
+                    How do I contact a translator?
+                    <i class="fas fa-chevron-down" id="faqIcon4"></i>
+                </button>
+                <div id="faqContent4" class="hidden p-4 pt-0 text-gray-600">
+                    Free users can view translator profiles and contact information. Premium subscribers get access to direct contact forms and priority communication.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-language text-2xl text-blue-400"></i>
+                    <span class="font-bold text-xl">TransDir</span>
+                </div>
+                <p class="text-gray-400">Connecting translators and clients worldwide since 2024</p>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">Home</a></li>
+                    <li><a href="#directory" class="hover:text-white">Directory</a></li>
+                    <li><a href="#pricing" class="hover:text-white">Pricing</a></li>
+                    <li><a href="#about" class="hover:text-white">About Us</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold mb-4">Support</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">Help Center</a></li>
+                    <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold mb-4">Follow Us</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 Translators Directory. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Login to Your Account</h3>
+            <button onclick="closeModal('loginModal')" class="text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        
+        <form onsubmit="handleLogin(event)">
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Email</label>
+                <input type="email" id="loginEmail" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" required>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2">Password</label>
+                <input type="password" id="loginPassword" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" required>
+            </div>
+            
+            <div class="flex items-center justify-between mb-6">
+                <label class="flex items-center">
+                    <input type="checkbox" class="mr-2">
+                    <span class="text-sm text-gray-600">Remember me</span>
+                </label>
+                <a href="#" class="text-sm text-blue-600 hover:underline">Forgot password?</a>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Login
+            </button>
+        </form>
+        
+        <div class="mt-6 text-center">
+            <p class="text-gray-600">Don't have an account? <button onclick="switchToRegister()" class="text-blue-600 hover:underline">Sign up</button></p>
+        </div>
+        
+        <div class="mt-6">
+            <div class="relative">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-gray-300"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                </div>
+            </div>
+            
+            <div class="mt-6 grid grid-cols-2 gap-3">
+                <button class="w-full py-2 border rounded-lg hover:bg-gray-50 transition">
+                    <i class="fab fa-google mr-2"></i>Google
+                </button>
+                <button class="w-full py-2 border rounded-lg hover:bg-gray-50 transition">
+                    <i class="fab fa-github mr-2"></i>GitHub
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Register Modal -->
+<div id="registerModal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Create Your Account</h3>
+            <button onclick="closeModal('registerModal')" class="text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        
+        <form onsubmit="handleRegister(event)">
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Full Name</label>
+                <input type="text" id="registerName" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Email</label>
+                <input type="email" id="registerEmail" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Password</label>
+                <input type="password" id="registerPassword" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" required>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2">Confirm Password</label>
+                <input type="password" id="registerConfirmPassword" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" required>
+            </div>
+            
+            <div class="mb-6">
+                <label class="flex items-center">
+                    <input type="checkbox" class="mr-2" required>
+                    <span class="text-sm text-gray-600">I agree to the <a href="#" class="text-blue-600 hover:underline">Terms of Service</a> and <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a></span>
+                </label>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Create Account
+            </button>
+        </form>
+        
+        <div class="mt-6 text-center">
+            <p class="text-gray-600">Already have an account? <button onclick="switchToLogin()" class="text-blue-600 hover:underline">Login</button></p>
+        </div>
+    </div>
+</div>
+
+<!-- Translator Detail Modal -->
+<div id="translatorDetailModal" class="modal">
+    <div class="modal-content p-8 max-w-2xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold" id="detailName">Translator Profile</h3>
+            <button onclick="closeModal('translatorDetailModal')" class="text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        
+        <div id="translatorDetailContent" class="space-y-6">
+            <!-- Will be populated by JavaScript -->
+        </div>
+        
+        <div class="mt-8 flex gap-4">
+            <button onclick="contactTranslator()" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                <i class="fas fa-envelope mr-2"></i>Contact Translator
+            </button>
+            <button onclick="saveTranslator()" class="flex-1 border-2 border-blue-600 text-blue-600 py-2 rounded-lg hover:bg-blue-50 transition">
+                <i class="far fa-bookmark mr-2"></i>Save Profile
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard Modal -->
+<div id="dashboardModal" class="modal">
+    <div class="modal-content p-8 max-w-4xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Translator Dashboard</h3>
+            <button onclick="closeModal('dashboardModal')" class="text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Dashboard Tabs -->
+        <div class="flex border-b mb-6">
+            <button onclick="switchDashboardTab('profile')" id="tabProfile" class="tab-button px-4 py-2 font-medium hover:text-blue-600 active">Profile</button>
+            <button onclick="switchDashboardTab('portfolio')" id="tabPortfolio" class="tab-button px-4 py-2 font-medium hover:text-blue-600">Portfolio</button>
+            <button onclick="switchDashboardTab('subscription')" id="tabSubscription" class="tab-button px-4 py-2 font-medium hover:text-blue-600">Subscription</button>
+            <button onclick="switchDashboardTab('stats')" id="tabStats" class="tab-button px-4 py-2 font-medium hover:text-blue-600">Stats</button>
+        </div>
+        
+        <!-- Profile Tab -->
+        <div id="dashboardProfile" class="dashboard-tab">
+            <form onsubmit="updateProfile(event)">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Full Name</label>
+                        <input type="text" id="profileName" class="w-full p-2 border rounded-lg" value="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" id="profileEmail" class="w-full p-2 border rounded-lg" value="john@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Country</label>
+                        <select id="profileCountry" class="w-full p-2 border rounded-lg">
+                            <option>USA</option>
+                            <option>UK</option>
+                            <option>Canada</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">City</label>
+                        <input type="text" id="profileCity" class="w-full p-2 border rounded-lg" value="New York">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Years Experience</label>
+                        <input type="number" id="profileExperience" class="w-full p-2 border rounded-lg" value="5">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Rate ($/hour)</label>
+                        <input type="number" id="profileRate" class="w-full p-2 border rounded-lg" value="50">
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="block text-gray-700 mb-2">Bio</label>
+                    <textarea id="profileBio" rows="4" class="w-full p-2 border rounded-lg">Professional translator with 5+ years experience...</textarea>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="block text-gray-700 mb-2">Languages</label>
+                    <div class="space-y-2">
+                        <div class="flex gap-2">
+                            <select class="p-2 border rounded-lg flex-1">
+                                <option>English</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                            </select>
+                            <select class="p-2 border rounded-lg">
+                                <option>Native</option>
+                                <option>Fluent</option>
+                                <option>Conversational</option>
+                            </select>
+                            <button type="button" class="px-3 py-2 bg-green-600 text-white rounded-lg">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Portfolio Tab -->
+        <div id="dashboardPortfolio" class="dashboard-tab hidden">
+            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                <div class="border rounded-lg p-4 text-center">
+                    <i class="fas fa-file-pdf text-4xl text-red-500 mb-2"></i>
+                    <p class="font-medium">Legal Document.pdf</p>
+                    <p class="text-sm text-gray-600">Added 2 days ago</p>
+                    <button class="mt-2 text-red-600 hover:text-red-800">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="border-2 border-dashed rounded-lg p-4 text-center cursor-pointer hover:bg-gray-50">
+                    <i class="fas fa-plus text-4xl text-gray-400 mb-2"></i>
+                    <p class="text-gray-600">Add New Item</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Subscription Tab -->
+        <div id="dashboardSubscription" class="dashboard-tab hidden">
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+                <h4 class="font-semibold text-lg mb-2">Current Plan: Free</h4>
+                <p class="text-gray-600 mb-4">Upgrade to Pro for enhanced features</p>
+                <button onclick="showPricing()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                    Upgrade Now
+                </button>
+            </div>
+            
+            <h4 class="font-semibold mb-4">Billing History</h4>
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="p-3 text-left">Date</th>
+                        <th class="p-3 text-left">Plan</th>
+                        <th class="p-3 text-left">Amount</th>
+                        <th class="p-3 text-left">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b">
+                        <td class="p-3">Jan 1, 2024</td>
+                        <td class="p-3">Free</td>
+                        <td class="p-3">$0</td>
+                        <td class="p-3"><span class="text-green-600">Active</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Stats Tab -->
+        <div id="dashboardStats" class="dashboard-tab hidden">
+            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <p class="text-gray-600">Profile Views</p>
+                    <p class="text-2xl font-bold">156</p>
+                    <p class="text-sm text-green-600">↑ 12% this week</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <p class="text-gray-600">Contact Requests</p>
+                    <p class="text-2xl font-bold">23</p>
+                    <p class="text-sm text-green-600">↑ 8% this week</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <p class="text-gray-600">Profile Completion</p>
+                    <p class="text-2xl font-bold">85%</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div class="bg-blue-600 rounded-full h-2" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Dashboard Modal -->
+<div id="adminDashboardModal" class="modal">
+    <div class="modal-content p-8 max-w-6xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Admin Dashboard</h3>
+            <button onclick="closeModal('adminDashboardModal')" class="text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Admin Stats -->
+        <div class="grid md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-blue-50 p-4 rounded-lg">
+                <p class="text-gray-600">Total Translators</p>
+                <p class="text-2xl font-bold" id="totalTranslators">24</p>
+            </div>
+            <div class="bg-yellow-50 p-4 rounded-lg">
+                <p class="text-gray-600">Pending Approval</p>
+                <p class="text-2xl font-bold" id="pendingApproval">3</p>
+            </div>
+            <div class="bg-green-50 p-4 rounded-lg">
+                <p class="text-gray-600">Active Subscriptions</p>
+                <p class="text-2xl font-bold" id="activeSubscriptions">12</p>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-lg">
+                <p class="text-gray-600">Total Users</p>
+                <p class="text-2xl font-bold" id="totalUsers">156</p>
+            </div>
+        </div>
+        
+        <!-- Admin Tabs -->
+        <div class="flex border-b mb-6">
+            <button onclick="switchAdminTab('translators')" class="px-4 py-2 font-medium hover:text-blue-600 active">Translators</button>
+            <button onclick="switchAdminTab('pending')" class="px-4 py-2 font-medium hover:text-blue-600">Pending</button>
+            <button onclick="switchAdminTab('reports')" class="px-4 py-2 font-medium hover:text-blue-600">Reports</button>
+            <button onclick="switchAdminTab('content')" class="px-4 py-2 font-medium hover:text-blue-600">Content</button>
+        </div>
+        
+        <!-- Translators Table -->
+        <div id="adminTranslators" class="admin-tab">
+            <table class="w-full responsive-table">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="p-3 text-left">Name</th>
+                        <th class="p-3 text-left">Email</th>
+                        <th class="p-3 text-left">Status</th>
+                        <th class="p-3 text-left">Plan</th>
+                        <th class="p-3 text-left">Joined</th>
+                        <th class="p-3 text-left">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTranslatorsTable">
+                    <!-- Populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Complete Payment</h3>
+            <button onclick="closeModal('paymentModal')" class="text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        
+        <div id="paymentDetails" class="mb-6">
+            <p class="text-lg mb-2">Selected Plan: <span id="selectedPlanName" class="font-bold">Pro</span></p>
+            <p class="text-3xl font-bold text-blue-600" id="selectedPlanPrice">$19<span class="text-sm text-gray-600">/month</span></p>
+        </div>
+        
+        <!-- Stripe-like payment form -->
+        <form onsubmit="processPayment(event)">
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Card Number</label>
+                <div class="relative">
+                    <input type="text" id="cardNumber" class="w-full p-3 border rounded-lg pl-10" placeholder="4242 4242 4242 4242" required>
+                    <i class="fas fa-credit-card absolute left-3 top-3 text-gray-400"></i>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-gray-700 mb-2">Expiry Date</label>
+                    <input type="text" id="expiryDate" class="w-full p-3 border rounded-lg" placeholder="MM/YY" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2">CVC</label>
+                    <input type="text" id="cvc" class="w-full p-3 border rounded-lg" placeholder="123" required>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2">Name on Card</label>
+                <input type="text" id="cardName" class="w-full p-3 border rounded-lg" placeholder="John Doe" required>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Pay Now
+            </button>
+        </form>
+        
+        <p class="text-center text-sm text-gray-600 mt-4">
+            <i class="fas fa-lock mr-1"></i>Secured by Stripe
+        </p>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+    // Sample data
+    const translators = [
+        {
+            id: 1,
+            name: "Maria Garcia",
+            photo: "https://randomuser.me/api/portraits/women/1.jpg",
+            languages: ["Spanish", "English", "French"],
+            specializations: ["Legal", "Medical"],
+            country: "Spain",
+            city: "Madrid",
+            experience: 8,
+            rate: 65,
+            verified: true,
+            featured: true,
+            availability: "available",
+            rating: 4.9,
+            reviews: 23,
+            bio: "Certified legal and medical translator with 8 years of experience. Native Spanish speaker, fluent in English and French. Specialized in legal documents, medical reports, and academic papers.",
+            certifications: ["Certified Legal Translator", "Medical Translation Certificate"],
+            portfolio: ["Legal Contract Translation", "Medical Research Paper"],
+            email: "maria.garcia@example.com",
+            phone: "+34 123 456 789"
+        },
+        {
+            id: 2,
+            name: "John Smith",
+            photo: "https://randomuser.me/api/portraits/men/2.jpg",
+            languages: ["English", "German", "Dutch"],
+            specializations: ["Technical", "Financial"],
+            country: "UK",
+            city: "London",
+            experience: 12,
+            rate: 85,
+            verified: true,
+            featured: true,
+            availability: "available",
+            rating: 5.0,
+            reviews: 45,
+            bio: "Technical and financial translator with over a decade of experience. Worked with major banks and tech companies. Expert in technical documentation and financial reports.",
+            certifications: ["Technical Translation Diploma", "Financial Translator Certification"],
+            portfolio: ["Software Documentation", "Annual Financial Report"],
+            email: "john.smith@example.com",
+            phone: "+44 20 1234 5678"
+        },
+        {
+            id: 3,
+            name: "Sophie Dubois",
+            photo: "https://randomuser.me/api/portraits/women/3.jpg",
+            languages: ["French", "English", "Italian"],
+            specializations: ["Literary", "Marketing"],
+            country: "France",
+            city: "Paris",
+            experience: 6,
+            rate: 55,
+            verified: true,
+            featured: false,
+            availability: "busy",
+            rating: 4.7,
+            reviews: 18,
+            bio: "Literary and marketing translator passionate about bringing stories to life. Translated over 20 books and numerous marketing campaigns for luxury brands.",
+            certifications: ["Literary Translation MA", "Marketing Communications"],
+            portfolio: ["Novel Translation", "Luxury Brand Campaign"],
+            email: "sophie.dubois@example.com",
+            phone: "+33 1 23 45 67 89"
+        },
+        {
+            id: 4,
+            name: "Carlos Rodriguez",
+            photo: "https://randomuser.me/api/portraits/men/4.jpg",
+            languages: ["Spanish", "Portuguese", "English"],
+            specializations: ["Medical", "Technical"],
+            country: "Mexico",
+            city: "Mexico City",
+            experience: 10,
+            rate: 70,
+            verified: true,
+            featured: true,
+            availability: "available",
+            rating: 4.8,
+            reviews: 32,
+            bio: "Medical and technical translator specializing in clinical trials and medical devices. Worked with major pharmaceutical companies and research institutions.",
+            certifications: ["Medical Translation Certificate", "Clinical Research Translation"],
+            portfolio: ["Clinical Trial Protocol", "Medical Device Manual"],
+            email: "carlos.rodriguez@example.com",
+            phone: "+52 55 1234 5678"
+        },
+        {
+            id: 5,
+            name: "Anna Kowalski",
+            photo: "https://randomuser.me/api/portraits/women/5.jpg",
+            languages: ["Polish", "English", "Russian"],
+            specializations: ["Legal", "Academic"],
+            country: "Poland",
+            city: "Warsaw",
+            experience: 5,
+            rate: 45,
+            verified: false,
+            featured: false,
+            availability: "available",
+            rating: 4.5,
+            reviews: 12,
+            bio: "Legal and academic translator with a background in law. Specializes in legal documents, academic papers, and research materials.",
+            certifications: ["Legal Translation Diploma"],
+            portfolio: ["Court Document Translation", "Research Paper"],
+            email: "anna.kowalski@example.com",
+            phone: "+48 22 123 45 67"
+        },
+        {
+            id: 6,
+            name: "David Chen",
+            photo: "https://randomuser.me/api/portraits/men/6.jpg",
+            languages: ["Chinese", "English", "Japanese"],
+            specializations: ["Technical", "Financial"],
+            country: "Singapore",
+            city: "Singapore",
+            experience: 15,
+            rate: 95,
+            verified: true,
+            featured: true,
+            availability: "busy",
+            rating: 5.0,
+            reviews: 67,
+            bio: "Senior technical and financial translator with 15 years of experience in Asia-Pacific markets. Expert in tech documentation, financial reports, and business contracts.",
+            certifications: ["Technical Translation Master", "Financial Translator Certification"],
+            portfolio: ["Software Localization", "Investment Reports"],
+            email: "david.chen@example.com",
+            phone: "+65 1234 5678"
+        }
+    ];
+
+    let currentUser = null;
+    let currentPage = 1;
+    const itemsPerPage = 3;
+    let currentFilters = {};
+    let savedTranslators = [];
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+        renderTranslators();
+        checkLoginStatus();
+    });
+
+    // Render translators grid
+    function renderTranslators() {
+        const grid = document.getElementById('translatorsGrid');
+        const start = (currentPage - 1) * itemsPerPage;
+        const end = start + itemsPerPage;
+        const filteredTranslators = filterTranslators(translators);
+        const paginatedTranslators = filteredTranslators.slice(0, end);
+        
+        grid.innerHTML = paginatedTranslators.map(translator => `
+            <div class="translator-card bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img src="${translator.photo}" alt="${translator.name}" class="w-full h-48 object-cover">
+                    ${translator.featured ? '<span class="featured-badge absolute top-2 left-2 text-white px-2 py-1 rounded text-xs font-semibold"><i class="fas fa-star mr-1"></i>Featured</span>' : ''}
+                    ${translator.verified ? '<span class="verified-badge absolute top-2 right-2 text-white px-2 py-1 rounded text-xs font-semibold"><i class="fas fa-check-circle mr-1"></i>Verified</span>' : ''}
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-semibold">${translator.name}</h3>
+                        <span class="flex items-center text-sm">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            ${translator.rating} (${translator.reviews})
+                        </span>
+                    </div>
+                    <p class="text-gray-600 mb-2">
+                        <i class="fas fa-map-marker-alt mr-1"></i>${translator.city}, ${translator.country}
+                    </p>
+                    <p class="text-gray-600 mb-3">
+                        <i class="fas fa-language mr-1"></i>${translator.languages.join(' • ')}
+                    </p>
+                    <p class="text-sm text-gray-500 mb-3">
+                        <i class="fas fa-briefcase mr-1"></i>${translator.experience} years • ${translator.specializations.join(', ')}
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-blue-600">$${translator.rate}<span class="text-sm text-gray-600">/hr</span></span>
+                        <span class="px-2 py-1 ${translator.availability === 'available' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'} rounded text-xs font-semibold">
+                            ${translator.availability === 'available' ? 'Available' : 'Busy'}
+                        </span>
+                    </div>
+                    <button onclick="viewTranslator(${translator.id})" class="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                        View Profile
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Filter translators
+    function filterTranslators(translatorsList) {
+        return translatorsList.filter(translator => {
+            if (currentFilters.language && !translator.languages.includes(currentFilters.language)) return false;
+            if (currentFilters.country && translator.country !== currentFilters.country) return false;
+            if (currentFilters.specialization && !translator.specializations.includes(currentFilters.specialization)) return false;
+            if (currentFilters.minExperience && translator.experience < currentFilters.minExperience) return false;
+            if (currentFilters.maxRate && translator.rate > currentFilters.maxRate) return false;
+            if (currentFilters.availability && translator.availability !== currentFilters.availability) return false;
+            if (currentFilters.verified && !translator.verified) return false;
+            return true;
+        });
+    }
+
+    // Search translators
+    function searchTranslators() {
+        currentFilters = {
+            language: document.getElementById('searchLanguage').value,
+            country: document.getElementById('searchCountry').value,
+            specialization: document.getElementById('searchSpecialization').value
+        };
+        currentPage = 1;
+        renderTranslators();
+        showToast('Search completed', 'success');
+    }
+
+    // Filter by category
+    function filterByCategory(category) {
+        currentFilters.specialization = category;
+        document.getElementById('searchSpecialization').value = category;
+        renderTranslators();
+        showToast(`Showing ${category} translators`, 'info');
+    }
+
+    // Filter by experience
+    function filterByExperience(years) {
+        currentFilters.minExperience = parseInt(years);
+        renderTranslators();
+    }
+
+    // Filter by availability
+    function filterByAvailability(status) {
+        currentFilters.availability = status;
+        renderTranslators();
+    }
+
+    // Filter by verified
+    function filterByVerified() {
+        currentFilters.verified = !currentFilters.verified;
+        renderTranslators();
+    }
+
+    // Filter by rate
+    function filterByRate(rate) {
+        currentFilters.maxRate = parseInt(rate);
+        renderTranslators();
+    }
+
+    // Sort translators
+    function sortTranslators(sortBy) {
+        switch(sortBy) {
+            case 'rating':
+                translators.sort((a, b) => b.rating - a.rating);
+                break;
+            case 'experience':
+                translators.sort((a, b) => b.experience - a.experience);
+                break;
+            case 'price_low':
+                translators.sort((a, b) => a.rate - b.rate);
+                break;
+            case 'price_high':
+                translators.sort((a, b) => b.rate - a.rate);
+                break;
+            default:
+                translators.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        }
+        renderTranslators();
+    }
+
+    // Load more translators
+    function loadMoreTranslators() {
+        currentPage++;
+        renderTranslators();
+    }
+
+    // View translator detail
+    function viewTranslator(id) {
+        const translator = translators.find(t => t.id === id);
+        const content = document.getElementById('translatorDetailContent');
+        
+        content.innerHTML = `
+            <div class="flex items-center mb-6">
+                <img src="${translator.photo}" alt="${translator.name}" class="w-24 h-24 rounded-full object-cover mr-6">
+                <div>
+                    <h4 class="text-xl font-semibold">${translator.name}</h4>
+                    <p class="text-gray-600">${translator.city}, ${translator.country}</p>
+                    <div class="flex mt-2">
+                        ${translator.verified ? '<span class="verified-badge text-white px-2 py-1 rounded text-xs mr-2"><i class="fas fa-check-circle mr-1"></i>Verified</span>' : ''}
+                        ${translator.featured ? '<span class="featured-badge text-white px-2 py-1 rounded text-xs"><i class="fas fa-star mr-1"></i>Featured</span>' : ''}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-gray-50 p-3 rounded">
+                    <p class="text-sm text-gray-600">Experience</p>
+                    <p class="font-semibold">${translator.experience} years</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded">
+                    <p class="text-sm text-gray-600">Rate</p>
+                    <p class="font-semibold">$${translator.rate}/hour</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded">
+                    <p class="text-sm text-gray-600">Languages</p>
+                    <p class="font-semibold">${translator.languages.join(', ')}</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded">
+                    <p class="text-sm text-gray-600">Specializations</p>
+                    <p class="font-semibold">${translator.specializations.join(', ')}</p>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <h5 class="font-semibold mb-2">About</h5>
+                <p class="text-gray-700">${translator.bio}</p>
+            </div>
+            
+            <div class="mb-6">
+                <h5 class="font-semibold mb-2">Certifications</h5>
+                <ul class="list-disc list-inside text-gray-700">
+                    ${translator.certifications.map(cert => `<li>${cert}</li>`).join('')}
+                </ul>
+            </div>
+            
+            <div class="mb-6">
+                <h5 class="font-semibold mb-2">Portfolio</h5>
+                <div class="grid grid-cols-2 gap-2">
+                    ${translator.portfolio.map(item => `
+                        <div class="border rounded p-2">
+                            <i class="fas fa-file-pdf text-red-500 mr-2"></i>
+                            ${item}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            
+            <div>
+                <h5 class="font-semibold mb-2">Contact</h5>
+                <p class="text-gray-700"><i class="fas fa-envelope mr-2"></i>${translator.email}</p>
+                <p class="text-gray-700"><i class="fas fa-phone mr-2"></i>${translator.phone}</p>
+            </div>
+        `;
+        
+        openModal('translatorDetailModal');
+    }
+
+    // Contact translator
+    function contactTranslator() {
+        if (!currentUser) {
+            showToast('Please login to contact translators', 'info');
+            showLoginModal();
+            return;
+        }
+        showToast('Message sent to translator', 'success');
+    }
+
+    // Save translator
+    function saveTranslator() {
+        if (!currentUser) {
+            showToast('Please login to save translators', 'info');
+            showLoginModal();
+            return;
+        }
+        showToast('Translator saved to your list', 'success');
+    }
+
+    // Login handling
+    function handleLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        
+        if (email === 'admin@translators.com') {
+            currentUser = { name: 'Admin', email: email, role: 'admin' };
+            showAdminDashboard();
+        } else {
+            currentUser = { name: email.split('@')[0], email: email, role: 'translator' };
+        }
+        
+        localStorage.setItem('user', JSON.stringify(currentUser));
+        closeModal('loginModal');
+        checkLoginStatus();
+        showToast('Login successful!', 'success');
+        
+        if (currentUser.role === 'admin') {
+            showAdminDashboard();
+        }
+    }
+
+    // Register handling
+    function handleRegister(event) {
+        event.preventDefault();
+        const password = document.getElementById('registerPassword').value;
+        const confirm = document.getElementById('registerConfirmPassword').value;
+        
+        if (password !== confirm) {
+            showToast('Passwords do not match', 'error');
+            return;
+        }
+        
+        currentUser = { name: document.getElementById('registerName').value, email: document.getElementById('registerEmail').value, role: 'translator' };
+        localStorage.setItem('user', JSON.stringify(currentUser));
+        closeModal('registerModal');
+        checkLoginStatus();
+        showToast('Registration successful! Please complete your profile.', 'success');
+        showDashboard();
+    }
+
+    // Check login status
+    function checkLoginStatus() {
+        const user = localStorage.getItem('user');
+        if (user) {
+            currentUser = JSON.parse(user);
+            document.querySelector('nav .space-x-4').innerHTML = `
+                <span class="text-gray-700">Welcome, ${currentUser.name}</span>
+                <button onclick="showDashboard()" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700">
+                    Dashboard
+                </button>
+                <button onclick="logout()" class="text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">
+                    Logout
+                </button>
+            `;
+        }
+    }
+
+    // Logout
+    function logout() {
+        localStorage.removeItem('user');
+        currentUser = null;
+        window.location.reload();
+    }
+
+    // Show dashboard
+    function showDashboard() {
+        if (!currentUser) {
+            showLoginModal();
+            return;
+        }
+        openModal('dashboardModal');
+    }
+
+    // Show admin dashboard
+    function showAdminDashboard() {
+        updateAdminTable();
+        openModal('adminDashboardModal');
+    }
+
+    // Update admin table
+    function updateAdminTable() {
+        const table = document.getElementById('adminTranslatorsTable');
+        table.innerHTML = translators.map(t => `
+            <tr class="border-b">
+                <td class="p-3">${t.name}</td>
+                <td class="p-3">${t.email}</td>
+                <td class="p-3"><span class="px-2 py-1 bg-green-100 text-green-800 rounded">Approved</span></td>
+                <td class="p-3">${t.featured ? 'Featured' : 'Free'}</td>
+                <td class="p-3">${new Date().toLocaleDateString()}</td>
+                <td class="p-3">
+                    <button onclick="approveTranslator(${t.id})" class="text-green-600 mr-2"><i class="fas fa-check"></i></button>
+                    <button onclick="editTranslator(${t.id})" class="text-blue-600 mr-2"><i class="fas fa-edit"></i></button>
+                    <button onclick="deleteTranslator(${t.id})" class="text-red-600"><i class="fas fa-trash"></i></button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    // Admin actions
+    function approveTranslator(id) {
+        showToast('Translator approved', 'success');
+    }
+
+    function editTranslator(id) {
+        showToast('Edit translator', 'info');
+    }
+
+    function deleteTranslator(id) {
+        if (confirm('Are you sure you want to delete this translator?')) {
+            showToast('Translator deleted', 'success');
+        }
+    }
+
+    // Switch dashboard tab
+    function switchDashboardTab(tab) {
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active', 'bg-blue-600', 'text-white'));
+        document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add('active', 'bg-blue-600', 'text-white');
+        
+        document.querySelectorAll('.dashboard-tab').forEach(t => t.classList.add('hidden'));
+        document.getElementById(`dashboard${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.remove('hidden');
+    }
+
+    // Switch admin tab
+    function switchAdminTab(tab) {
+        // Implementation similar to dashboard tabs
+    }
+
+    // Update profile
+    function updateProfile(event) {
+        event.preventDefault();
+        showToast('Profile updated successfully!', 'success');
+    }
+
+    // Show all translators
+    function showAllTranslators() {
+        document.getElementById('directory').scrollIntoView({behavior: 'smooth'});
+    }
+
+    // Pricing functions
+    function toggleBilling() {
+        const isYearly = document.getElementById('billingToggle').checked;
+        const proPrice = document.getElementById('proPrice');
+        const featuredPrice = document.getElementById('featuredPrice');
+        const proPeriod = document.getElementById('proPeriod');
+        const featuredPeriod = document.getElementById('featuredPeriod');
+        const freePeriod = document.getElementById('freePeriod');
+        
+        if (isYearly) {
+            proPrice.textContent = '$182';
+            featuredPrice.textContent = '$470';
+            proPeriod.textContent = '/year';
+            featuredPeriod.textContent = '/year';
+            freePeriod.textContent = '/year';
+        } else {
+            proPrice.textContent = '$19';
+            featuredPrice.textContent = '$49';
+            proPeriod.textContent = '/month';
+            featuredPeriod.textContent = '/month';
+            freePeriod.textContent = '/month';
+        }
+    }
+
+    function selectPlan(plan) {
+        if (!currentUser) {
+            showToast('Please login to select a plan', 'info');
+            showLoginModal();
+            return;
+        }
+        
+        const planNames = { free: 'Free', pro: 'Pro', featured: 'Featured' };
+        const planPrices = { free: 0, pro: 19, featured: 49 };
+        
+        document.getElementById('selectedPlanName').textContent = planNames[plan];
+        document.getElementById('selectedPlanPrice').innerHTML = `$${planPrices[plan]}<span class="text-sm text-gray-600">/month</span>`;
+        
+        openModal('paymentModal');
+    }
+
+    function processPayment(event) {
+        event.preventDefault();
+        showLoading();
+        
+        setTimeout(() => {
+            hideLoading();
+            closeModal('paymentModal');
+            showToast('Payment successful! Your plan has been upgraded.', 'success');
+        }, 2000);
+    }
+
+    // Show pricing section
+    function showPricing() {
+        closeModal('dashboardModal');
+        document.getElementById('pricing').scrollIntoView({behavior: 'smooth'});
+    }
+
+    // FAQ toggle
+    function toggleFAQ(id) {
+        const content = document.getElementById(`faqContent${id}`);
+        const icon = document.getElementById(`faqIcon${id}`);
+        
+        if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            icon.classList.add('fa-chevron-up');
+            icon.classList.remove('fa-chevron-down');
+        } else {
+            content.classList.add('hidden');
+            icon.classList.add('fa-chevron-down');
+            icon.classList.remove('fa-chevron-up');
+        }
+    }
+
+    // Modal functions
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+    }
+
+    function showLoginModal() {
+        closeModal('registerModal');
+        openModal('loginModal');
+    }
+
+    function showRegisterModal() {
+        closeModal('loginModal');
+        openModal('registerModal');
+    }
+
+    function switchToLogin() {
+        closeModal('registerModal');
+        openModal('loginModal');
+    }
+
+    function switchToRegister() {
+        closeModal('loginModal');
+        openModal('registerModal');
+    }
+
+    // Toast notification
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type} show`;
+        toast.innerHTML = `
+            <div class="flex items-center">
+                <i class="fas ${type === 'success' ? 'fa-check-circle text-green-500' : type === 'error' ? 'fa-exclamation-circle text-red-500' : 'fa-info-circle text-blue-500'} mr-3"></i>
+                <span>${message}</span>
+            </div>
+        `;
+        
+        container.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    // Loading overlay
+    function showLoading() {
+        document.getElementById('loadingOverlay').classList.remove('hidden');
+    }
+
+    function hideLoading() {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+
+    // Save for later
+    function saveForLater(id) {
+        if (!currentUser) {
+            showLoginModal();
+            return;
+        }
+        
+        if (!savedTranslators.includes(id)) {
+            savedTranslators.push(id);
+            showToast('Translator saved for later', 'success');
+        }
+    }
+
+    // Rate translator
+    function rateTranslator(id, rating) {
+        if (!currentUser) {
+            showLoginModal();
+            return;
+        }
+        showToast('Thank you for rating!', 'success');
+    }
+
+    // Report translator
+    function reportTranslator(id) {
+        if (!currentUser) {
+            showLoginModal();
+            return;
+        }
+        showToast('Report submitted. We\'ll review it shortly.', 'info');
+    }
+
+    // Image upload preview
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('profileImagePreview').src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // Export data
+    function exportData() {
+        const data = JSON.stringify(translators, null, 2);
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'translators.json';
+        a.click();
+    }
+
+    // Print profile
+    function printProfile() {
+        window.print();
+    }
+
+    // Share profile
+    function shareProfile(id) {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Translator Profile',
+                text: 'Check out this translator on Translators Directory',
+                url: window.location.href
+            });
+        } else {
+            navigator.clipboard.writeText(window.location.href);
+            showToast('Link copied to clipboard!', 'success');
+        }
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal.active').forEach(modal => {
+                modal.classList.remove('active');
+            });
+        }
+        
+        if (e.ctrlKey && e.key === 'k') {
+            e.preventDefault();
+            document.getElementById('searchLanguage').focus();
+        }
+    });
+
+    // Lazy loading images
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                observer.unobserve(img);
+            }
+        });
+    });
+
+    document.querySelectorAll('img[data-src]').forEach(img => imageObserver.observe(img));
+
+    // Form validation
+    function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function validatePhone(phone) {
+        return /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(phone);
+    }
+
+    // Auto-save form data
+    let autoSaveTimer;
+    function autoSave() {
+        clearTimeout(autoSaveTimer);
+        autoSaveTimer = setTimeout(() => {
+            const formData = {};
+            document.querySelectorAll('input, select, textarea').forEach(field => {
+                if (field.id) {
+                    formData[field.id] = field.value;
+                }
+            });
+            localStorage.setItem('formAutoSave', JSON.stringify(formData));
+            showToast('Progress saved', 'info');
+        }, 2000);
+    }
+
+    document.querySelectorAll('input, select, textarea').forEach(field => {
+        field.addEventListener('input', autoSave);
+    });
+
+    // Load auto-saved data
+    const savedData = localStorage.getItem('formAutoSave');
+    if (savedData) {
+        const formData = JSON.parse(savedData);
+        Object.keys(formData).forEach(key => {
+            const field = document.getElementById(key);
+            if (field) field.value = formData[key];
+        });
+    }
+
+    // Progress tracking
+    function updateProgress() {
+        const totalFields = document.querySelectorAll('[data-required]').length;
+        const filledFields = document.querySelectorAll('[data-required]').filter(f => f.value).length;
+        const progress = (filledFields / totalFields) * 100;
+        
+        document.querySelectorAll('.progress-bar').forEach(bar => {
+            bar.style.width = `${progress}%`;
+        });
+    }
+
+    document.querySelectorAll('[data-required]').forEach(field => {
+        field.addEventListener('input', updateProgress);
+    });
+
+    // Initialize tooltips
+    document.querySelectorAll('[data-tooltip]').forEach(el => {
+        el.addEventListener('mouseenter', function(e) {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'absolute bg-gray-900 text-white text-sm px-2 py-1 rounded';
+            tooltip.textContent = this.dataset.tooltip;
+            tooltip.style.top = `${e.pageY - 30}px`;
+            tooltip.style.left = `${e.pageX}px`;
+            tooltip.id = 'tooltip';
+            document.body.appendChild(tooltip);
+        });
+        
+        el.addEventListener('mouseleave', function() {
+            document.getElementById('tooltip')?.remove();
+        });
+    });
+
+    console.log('Translators Directory initialized successfully!');
+</script>
+
+<!-- Additional styles for print -->
+<style media="print">
+    .no-print, nav, footer, button, .modal {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+    }
+    
+    .translator-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+</style>
+
+</body>
+</html>
